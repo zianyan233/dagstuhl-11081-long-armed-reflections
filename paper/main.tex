@@ -1,0 +1,319 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Yuanhongde Wang},pdftitle={A short mismatch separates long reflections: another proof of the linear bound for long-armed palindromes}}
+\setlength{\textwidth}{6.22in}
+\setlength{\oddsidemargin}{.14in}
+\setlength{\textheight}{8.92in}
+\setlength{\topmargin}{-.58in}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cS}{\mathcal S}
+\title{A short mismatch separates long reflections:\\another proof of the linear bound for\\long-armed palindromes}
+\author{Yuanhongde Wang}
+\date{Research preprint}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give another proof of the known affirmative answer to Gregory
+Kucherov's question at Dagstuhl Seminar 11081, \S5.3. Fix a position
+in a word. Among the maximal long-armed gapped palindromes that
+contain this position in the first half of their left arm, the sum
+of reciprocal arm lengths is at most 146. The key is a constraint on
+three occurrences. The two longer reflections would generate a short
+translation if their centres were close. A mismatch in the shortest
+occurrence rules out this translation, regardless of the ratio of the
+two longer lengths. This gives a packing argument across all lengths
+and a count of at most $292n$ in a word of length $n$. Earlier global
+bounds have better constants. We formalize the local and global bounds
+in Lean~4.
+\end{abstract}
+
+\section{The output in the question}
+
+Kucherov \cite[\S5.3, p.~62]{D} asks whether the output size $S$
+for long-armed palindromes is bounded by $Cn$ with an absolute $C$.
+The paragraph points to the algorithm of Kolpakov and Kucherov
+\cite{KK} and observes that fixing a centre and a gap leaves at most
+one occurrence. We therefore count the maximal occurrences of
+\cite[\S\S2--3]{KK}. We count positions and decompositions, not
+distinct strings.
+
+More precisely, let $w$ be any word of length $n\ge0$ over any
+alphabet, indexed from zero. A triple $P=(a,m,g)$ of nonnegative
+integers has left arm $[a,b)$, gap $[b,b+g)$ and right arm $[b+g,e)$,
+where
+\[
+ b=a+m,\qquad e=a+2m+g,\qquad c=2b+g,\qquad R_c(x)=c-1-x .
+\]
+Write $\cP(w)$ for the triples satisfying
+\begin{align*}
+ &2\le g\le m,\qquad e\le n,\\
+ &w[x]=w[R_c(x)]\quad (a\le x<b),\\
+ &w[b]\ne w[b+g-1],\\
+ &w[a-1]\ne w[e]\quad\text{if }a>0\text{ and }e<n.
+\end{align*}
+The inner test is unconditional, even at gap two. The arms spell a
+word and its reversal. We call $c$ the code; the centre is $(c-1)/2$.
+No sentinel, ordering of letters, randomness or machine model is
+needed for this counting theorem.
+
+Without maximality, the bare condition on the arm and gap lengths
+would give a different answer. In a constant word, for each
+$2\le m\le\lfloor n/4\rfloor$ and $g=2$ there are $n-2m-1$
+starts. These quadratically many triples all fail the inner test.
+
+\section{Three reflections}
+
+Use subscripts to indicate the triple to which a parameter belongs.
+Give $P$ the set of positions
+\[
+ F_P=\{i:a_P\le i,\ 2i<2a_P+m_P\}.
+\]
+It consists of the first $\lceil m_P/2\rceil$ positions of the
+left arm. In particular it includes its middle letter for odd $m_P$.
+
+\begin{theorem}\label{main}
+For any $w$ as above and any position $i$,
+\begin{equation}\label{local}
+ \sum_{P\in\cP(w):\,i\in F_P}\frac{1}{m_P}\le146 .
+\end{equation}
+For all nonnegative real weights $z_i$ this implies
+\begin{equation}\label{weighted}
+ \sum_{P\in\cP(w)}\frac{1}{m_P}\sum_{i\in F_P}z_i
+ \le 146\sum_{i=0}^{n-1}z_i .
+\end{equation}
+In particular $S=|\cP(w)|\le292n$.
+\end{theorem}
+
+Fix $i$ and consider only occurrences with $i\in F_P$.
+Their codes are distinct. Indeed, for fixed $c$, mark all $x$ for
+which both $x,R_c(x)$ are in the word and their letters agree.
+The left arm must be the entire consecutive block of marks
+containing $i$: the position at $b$ fails the inner comparison,
+and the position just before $a$ is either out of the comparison
+domain or fails the outer comparison. The block fixes $a,b$ and
+hence $m,g$. We do not assert uniqueness for an entire centre.
+
+\begin{lemma}\label{sep}
+If $P,Q,U$ are such occurrences, $m=m_P$,
+$m_Q,m_U\ge6m$ and $Q\ne U$, then $|c_U-c_Q|>m/2$.
+\end{lemma}
+\begin{proof}
+Order the two longer occurrences so that $c_U=c_Q+d$ with $d>0$.
+Both left arms contain $[i,i+3m)$ because each has more than half
+its length remaining at $i$. For $x,x+d$ in this interval,
+\begin{equation}\label{translate}
+ w[x]=w[R_{c_Q}(x)]=w[R_{c_U}(x+d)]=w[x+d].
+\end{equation}
+The two middle indices are identical. This argument puts no
+restriction on overlap between the two right arms.
+
+Suppose $d\le m/2$. Put $b=b_P$ and $y=b+g_P-1=R_{c_P}(b)$.
+Since $b-i>m/2$ and $y-i\le 2m-1$, we have
+\[
+ i\le b-d<b<y<y+d<i+3m .
+\]
+In particular $b-d$ lies in the short left arm. Its image under
+the short reflection is $y+d$. Using \eqref{translate} first at
+$b-d$ and then at $y$ gives
+\[
+ w[b]=w[b-d]=w[y+d]=w[y],
+\]
+contradicting the inner test for $P$.
+\end{proof}
+
+\section{Packing all length scales}
+
+\begin{lemma}\label{spacing}
+Let $\cS$ be any subfamily at $i$ and $s$ a positive integer.
+If every length is at least $s$ and $4|c_Q-c_U|\ge s$ for every
+distinct $Q,U\in\cS$, then
+\[
+ \sum_{Q\in\cS}1/m_Q\le 146/s.
+\]
+\end{lemma}
+\begin{proof}
+Induct on $|\cS|$, allowing $s$ to change. The empty sum is zero.
+Otherwise choose $P$ of minimum length $m$ and first take the
+members $Q$ of length less than $6m$. They satisfy
+\[
+ 0\le c_Q-2i=2(b_Q-i)+g_Q\le 3m_Q<18m.
+\]
+Give each such $Q$ exactly $s$ consecutive integer slots, starting
+at $4(c_Q-2i)$. The slots are disjoint by the spacing assumption
+and lie in $[0,72m+s)\subseteq[0,73m)$. Thus there are at most
+$73m/s$ such members and their reciprocal sum is at most $73/s$.
+
+The remaining members have lengths at least $6m$ and pairwise code
+distances greater than $m/2$ by Lemma~\ref{sep} with this same $P$.
+Their quadrupled distances exceed $2m\ge2s$. This family omits $P$,
+so induction with $2s$ bounds the remaining sum by $146/(2s)$.
+Adding the two estimates proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+The distinct integer codes permit $s=1$ in Lemma~\ref{spacing}.
+This gives \eqref{local}. Multiply by $z_i$ and interchange the
+two finite sums to obtain \eqref{weighted}. With unit weights each
+occurrence contributes $\lceil m_P/2\rceil/m_P\ge1/2$.
+\end{proof}
+
+\begin{corollary}
+For any set $D$ of positions and $0<\delta\le1$, at most
+$146|D|/\delta$ occurrences satisfy $|F_P\cap D|\ge\delta m_P$.
+Each occurrence can be assigned to a position in its own $F_P$
+with at most 292 occurrences assigned to any position.
+\end{corollary}
+\begin{proof}
+Use $z_i=\mathbf 1_{i\in D}$ in \eqref{weighted}. For the second
+claim take any subfamily and let $D$ be the union of its front
+halves. The first claim with $\delta=1/2$ bounds the size of this
+subfamily by $292|D|$. Replace each position by 292 copies, joining
+each occurrence to every copy of every position in its front half.
+The bound is Hall's neighbourhood condition, proving the assignment.
+\end{proof}
+
+\paragraph{Limits and examples.}
+If we also allow $g=0,1$ with positive arm length, omitting the
+inner test for those gaps alone, we add at most $2n$ occurrences:
+$b$ has at most $n$ possibilities, and $b,g$ determine the maximal
+outward extension. The enlarged family thus has size at most $294n$.
+It does not satisfy \eqref{local} uniformly. In a constant word
+the triples $(0,m,0)$ with $1\le m\le\lfloor n/2\rfloor$ all
+charge position zero, giving an unbounded harmonic sum.
+In contrast, the original gapped count can have linear order:
+in $(\mathrm{abxybazt})^k$ the triples $(8j,2,2)$ for $0\le j<k$
+pass the inner test on $\mathrm{x},\mathrm{y}$ and, when required,
+the outer test on $\mathrm{t},\mathrm{z}$.
+
+\newpage
+\section{Relation to earlier proofs}
+
+The distance between arm starts is $m+g\le2m$, and both maximality
+tests agree with those for disjoint arms in \cite[\S2]{I}. Thus
+taking $\alpha=2$ in the known general counting theorem already
+answers the question. Our proof does not improve the constant or
+claim priority.
+
+Gawrychowski et al.\ \cite[\S2.4]{G} split off left arms with a long
+periodic prefix. They count the periodic part via runs (maximal
+periodic intervals); for the rest, Lemmas 12--13 pack points given
+by the left-arm endpoint and the gap. Theorem 14 states a bound of
+$28\alpha n+7n$. For the numerical comparison we use the later
+journal manuscript of I and K\"oppl \cite{I}. Its acknowledgements
+note a counting issue also affecting Lemma 8 of \cite{G}. In
+\cite[Lemma 4.1]{I} counting gaps spaced by a period $p$ in an
+interval of length $L$ allows $1+L/p$ choices, retaining an extra
+term per run. For nonempty words and $\alpha>1$ their Theorem 4.9
+gives the upper bound
+\[
+ 7(\pi^2/6+1/2)\alpha n-3n-1 .
+\]
+This is not the $-5n-1$ additive term of Theorem 4.7 in the
+\href{https://arxiv.org/pdf/1802.10355\#page=13}{earlier preprint}.
+
+I and K\"oppl use a periodic \emph{suffix} of the left arm. For
+the other class they use a rounded arm midpoint and a difference
+of rounded midpoints in a two-dimensional covering argument
+\cite[Lemma 4.7]{I}. There is a specific similarity to our proof:
+when both periodic pieces lie in one run, their Lemma 4.1 also
+moves the inner mismatch using a shift. There the run provides
+the period. Here two \emph{other} occurrences provide the shift,
+and the short mismatch excludes a pair of codes throughout the
+remaining family. This third witness permits the induction with
+doubled spacing, without a split by periodicity or a bound on the
+sum of run exponents. A reparametrization of the two-point packing
+does not give this three-occurrence constraint. Nor does a global
+count by itself give the positionwise estimate, as the ordinary
+centres illustrate. Conversely our stated theorem does not supply
+the earlier constants or the general $\alpha$ result.
+
+\section{Verification and reproducibility}
+
+\paragraph{Proof boundary.}
+In \texttt{Key.lean} the word is a function from \texttt{Fin n}
+to an arbitrary type. \texttt{Arm.Valid} uses $(a,m,g)$ directly.
+Optional indexing avoids an alphabet sentinel; \texttt{inBounds}
+checks the indices. The finite search box is $\{0,\ldots,n\}^3$.
+The equivalences \texttt{mem\_allHits} and \texttt{mem\_outputs}
+show that the filters count exactly the enlarged and original
+families, respectively. The definitions use classical filtering,
+not an implementation of a listing algorithm.
+
+In namespace \texttt{Arm}, \texttt{uniqueCode}, \texttt{translate}
+and \texttt{separate} give the local geometry. Theorems
+\texttt{pack}, \texttt{harmonic} and \texttt{localBound} give the
+slot estimate, its induction and \eqref{local}. Theorem
+\texttt{prices} treats rational prices and \texttt{neighborhood}
+bounds any subfamily whose front halves lie in a prescribed set.
+Theorems \texttt{question53} and \texttt{withOrdinary} give the
+two global bounds, including $n=0$. Real prices, the general
+$\delta$ corollary, the application of Hall's theorem, examples
+and literature comparisons are paper arguments.
+
+\newpage
+\paragraph{Independent checks.}
+The regression splits factors into arms and a gap, and independently
+extends each proposed gap outwards. It compares the full sets of
+triples on all 8191 binary words of lengths zero through twelve.
+For a longer test, let $v$ be the length-13 prefix of
+$(\mathrm{aaaba})^3$. Write $r$ for its reversal. Form
+$v\,\mathrm{ab}\,r$ followed by the last five letters of $r$.
+In this 33-letter word $(0,2,2),(0,13,2),(0,13,7)$ all charge
+position zero. The two longer right arms overlap in eight letters;
+the inner tests compare position 13 with positions 14 and 19,
+respectively. A second test appends 45 copies of $\mathrm{b}$ to the
+33-letter word to obtain $u$, then checks $u\,\mathrm{ab}\,u^R$,
+where $u^R$ denotes the reversal. This tests a third length scale,
+$m=78$. These finite checks do not establish the theorem.
+
+\paragraph{Reproduction protocol.}
+Prepare trusted native Lean 4.36.0, compatible precompiled Mathlib
+and its dependencies, and Python~3 separately. From a trusted
+source directory with a nonempty exported \texttt{LEAN\_PATH}
+of trusted absolute library directories, the direct checks are
+\begin{quote}\ttfamily
+lean --version\\
+lean -j1 Key.lean\\
+python3 -I -B check.py
+\end{quote}
+Check the version before running the second command. The fourteen axiom reports
+use only \texttt{propext}, \texttt{Classical.choice} and
+\texttt{Quot.sound}. Environment preparation is not part of the
+proof. A distribution wrapper may prepend the package directory
+or invoke \texttt{lake env} if the library path is empty; this
+may initiate dependency retrieval. Do not assume a wrapper enforces
+the prerequisites or provides offline isolation. The PDF is built
+separately with \texttt{tectonic --only-cached --untrusted paper/main.tex}.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{D}
+G. Kucherov, Asymptotic number of long-armed palindromes in a word,
+\href{https://drops.dagstuhl.de/storage/04dagstuhl-reports/volume01/issue02/11081/DagRep.1.2.47/DagRep.1.2.47.pdf\#page=16}{\S5.3, p.~62},
+in M. Crochemore, L. Kari, M. Mohri and D. Nowotka (eds.),
+\href{https://doi.org/10.4230/DagRep.1.2.47}{Combinatorial and Algorithmic
+Aspects of Sequence Processing}, Dagstuhl Seminar 11081,
+Dagstuhl Reports 1(2) (2011), 47--66.
+\bibitem{KK}
+R. Kolpakov and G. Kucherov,
+\href{https://doi.org/10.1016/j.tcs.2009.09.013}{Searching for gapped
+palindromes}, Theoretical Computer Science 410 (2009), 5365--5373.
+\href{https://users.csc.calpoly.edu/~dekhtyar/570-Fall2011/papers/GappedPalindromes.pdf\#page=2}{Definitions and output, \S\S2--3}.
+\bibitem{G}
+P. Gawrychowski, T. I, S. Inenaga, D. K\"oppl and F. Manea,
+\href{https://doi.org/10.1007/s00224-017-9794-5}{Tighter bounds and
+optimal algorithms for all maximal $\alpha$-gapped repeats and
+palindromes}, Theory of Computing Systems 62 (2018), 162--191.
+\bibitem{I}
+T. I and D. K\"oppl,
+\href{https://doi.org/10.1016/j.tcs.2018.06.033}{Improved upper bounds
+on all maximal $\alpha$-gapped repeats and palindromes},
+Theoretical Computer Science 753 (2019), 1--15.
+\href{https://koeppl.github.io/bin/paper/tcs19gapped.m.pdf\#page=17}{Journal manuscript, Theorem~4.9}.
+\end{thebibliography}
+\end{document}

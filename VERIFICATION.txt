@@ -1,0 +1,23 @@
+$ sh verify.sh
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Arm.mem_outputs.{u_1} {n : ℕ} {A : Type u_1} {v : Fin n → A} {p : Arm.Hit} : p ∈ Arm.outputs v ↔ Arm.Valid v p ∧ 2 ≤ p.g
+Arm.question53.{u_1} {n : ℕ} {A : Type u_1} (v : Fin n → A) : (Arm.outputs v).card ≤ 292 * n
+Arm.withOrdinary.{u_1} {n : ℕ} {A : Type u_1} (v : Fin n → A) : (Arm.allHits v).card ≤ 294 * n
+'Arm.inBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arm.mem_allHits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arm.mem_outputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arm.uniqueCode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arm.translate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arm.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arm.pack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arm.harmonic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arm.localBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arm.prices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arm.neighborhood' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arm.question53' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arm.smallGaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arm.withOrdinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+Binary words through length 12: 8191
+Cross-scale triples at front positions (33, 158): 1 3
+All checks passed.
+exit=0
